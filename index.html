@@ -40,6 +40,22 @@ nav button{flex:1;border:0;background:none;border-radius:14px;font-size:20px;lin
 .modal .w{grid-column:1/-1}.modal input:not([type=checkbox]),.modal select{width:100%}.modal label{display:block}.modal button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 #seg button{padding:9px 2px;font-size:14px}.seg{display:flex;gap:6px}.seg button{flex:1}.seg .on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .setup input,.setup select{width:100%;margin:4px 0 10px}#err{color:var(--ex);font-size:14px;margin-bottom:8px}
+#f{position:relative;display:flex;flex-direction:column;gap:10px;height:min(700px,95dvh)}
+.top{display:flex;gap:6px;align-items:center}.top .seg{flex:1}
+.fl{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden}
+.fl button{border:0;border-radius:0;text-align:left;padding:10px 12px;background:var(--ac);color:var(--on);display:flex;gap:10px;align-items:center;min-height:68px;min-width:0}
+.fl button:first-child{filter:brightness(.9)}.fl button.sel{box-shadow:inset 0 0 0 3px var(--on)}
+.fl .ic{width:42px;height:42px;font-size:22px;background:#ffffff40;color:inherit}
+.fl .tx{min-width:0;flex:1}.fl small{display:block;color:inherit;opacity:.85;font-size:12px}.fl .nm{display:block;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fe{color:var(--ex);font-size:14px;text-align:center}#fe:empty{display:none}
+#pad{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#pk{flex:1;min-height:0;overflow:auto}
+.am{text-align:center}.am small{display:block}#ae{font-size:42px;line-height:1.15;font-weight:300;word-break:break-all}#ae.sm{font-size:28px}#ar{min-height:20px;color:var(--mu);font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(50px,1fr);gap:8px;flex:1;min-height:0}
+.kp button{padding:0;font-size:24px;border-radius:14px;touch-action:manipulation}
+.kp .op{background:var(--pl);border-color:var(--pl)}.kp .ok{grid-column:5;grid-row:3/5;background:var(--ac);color:var(--on);border-color:var(--ac);font-size:34px}
+.dl{border:0;background:none;color:var(--ac);font-weight:600;padding:4px}
+#f .dti{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;bottom:0;padding:0;border:0}
 </style>
 </head>
 <body>
@@ -73,13 +89,25 @@ nav button{flex:1;border:0;background:none;border-radius:14px;font-size:20px;lin
 <button id="fab" hidden aria-label="Nov vnos">+</button>
 <button id="eye" hidden aria-label="Pokaži zneske">👁</button>
 <div class="modal" id="sheet" hidden>
-  <form id="f">
-    <div class="seg w" id="seg"><button type="button" data-t="odhodek" class="on">Odhodek</button><button type="button" data-t="prihodek">Prihodek</button><button type="button" data-t="prenos">Prenos</button><button type="button" data-t="povračilo">Povračilo</button></div>
-    <input class="w" id="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Znesek (€)" required>
-    <input id="cat" list="dc" placeholder="Kategorija" autocomplete="off"><input id="acc" list="da" placeholder="Račun" autocomplete="off"><input id="acc2" list="da" placeholder="Na račun" autocomplete="off" hidden>
-    <input id="date" type="date" required><input id="note" placeholder="Opomba" maxlength="120">
+  <form id="f" autocomplete="off">
+    <div class="top"><div class="seg" id="seg"><button type="button" data-t="odhodek" class="on">Odhodek</button><button type="button" data-t="prihodek">Prihodek</button><button type="button" data-t="prenos">Prenos</button><button type="button" data-t="povračilo">Povračilo</button></div><button type="button" class="ib" id="cancel" aria-label="Zapri">✕</button></div>
+    <div class="fl" id="fl"></div>
+    <div id="fe"></div>
+    <div id="pad">
+      <div class="am"><small id="al"></small><div id="ae"></div><div id="ar"></div></div>
+      <input id="note" placeholder="Beležke…" maxlength="120">
+      <div class="kp">
+        <button type="button" class="op" data-kp="/">÷</button><button type="button" data-kp="7">7</button><button type="button" data-kp="8">8</button><button type="button" data-kp="9">9</button><button type="button" class="op" data-kp="bs" aria-label="Briši">⌫</button>
+        <button type="button" class="op" data-kp="*">×</button><button type="button" data-kp="4">4</button><button type="button" data-kp="5">5</button><button type="button" data-kp="6">6</button><button type="button" class="op" data-kp="date" aria-label="Datum">📅</button>
+        <button type="button" class="op" data-kp="-">−</button><button type="button" data-kp="1">1</button><button type="button" data-kp="2">2</button><button type="button" data-kp="3">3</button>
+        <button type="button" class="ok" data-kp="ok" aria-label="Shrani">✓</button>
+        <button type="button" class="op" data-kp="+">+</button><button type="button" class="op" data-kp="clr" aria-label="Počisti">C</button><button type="button" data-kp="0">0</button><button type="button" data-kp=".">,</button>
+      </div>
+      <button type="button" class="dl" id="dl" data-kp="date"></button>
+    </div>
+    <div id="pk" hidden></div>
+    <input type="date" id="date" class="dti" tabindex="-1" aria-hidden="true">
     <datalist id="dc"></datalist><datalist id="da"></datalist>
-    <button type="button" id="cancel">Prekliči</button><button class="p" type="submit">Dodaj</button>
   </form>
 </div>
 <div class="modal" id="vm" hidden><form id="vf"></form></div>
@@ -104,7 +132,7 @@ function rebuild(){
 }
 const p2=n=>String(n).padStart(2,"0"),ym=d=>d.getFullYear()+"-"+p2(d.getMonth()+1),ymd=d=>ym(d)+"-"+p2(d.getDate()),today=()=>ymd(new Date());
 const sh=s=>`${+s.slice(8)}. ${+s.slice(5,7)}. ${s.slice(0,4)}`,db=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5),dAdd=(s,n)=>ymd(new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8)+n));
-let tok=(LS.tok&&+LS.exp>Date.now())?LS.tok:null,sid=LS.sid||"",cid=LS.cid||"",who=LS.who||"",rows=[],bal={},R={a:"",b:"",lab:""},timer,rv=false,rvT,selCat="",ftype="odhodek";
+let tok=(LS.tok&&+LS.exp>Date.now())?LS.tok:null,sid=LS.sid||"",cid=LS.cid||"",who=LS.who||"",rows=[],bal={},R={a:"",b:"",lab:""},timer,rv=false,rvT,selCat="",ftype="odhodek",ovT=LS.ovt==="prihodek"?"prihodek":"odhodek";
 let tab=["acc","cat","tx","ov"].includes(LS.tab)?LS.tab:"acc",pf=LS.pf||"",pr={k:"m",off:0};try{pr=JSON.parse(LS.pr)||pr}catch(e){}
 const fmt=n=>(Math.round(n*100)/100).toLocaleString("sl-SI",{minimumFractionDigits:2,maximumFractionDigits:2})+" €",mk=n=>rv?fmt(n):"•••• €";
 const esc=s=>{const d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML};
@@ -276,9 +304,68 @@ ${sim.length?`<label class="w"><input type="checkbox" name="all"> Vrsto, kategor
     await load();
   });
 }
+let F={cat:"",acc:"",acc2:"",expr:"",date:""},pk="",sbusy=false;
+const NEEDC=t=>t!=="prenos",AL={odhodek:"Strošek",prihodek:"Prihodek",prenos:"Prenos",povračilo:"Povračilo"},fe=t=>$("#fe").textContent=t||"";
+const FLD=t=>t==="odhodek"?[["acc","Z računa"],["cat","V kategorijo"]]:t==="prenos"?[["acc","Z računa"],["acc2","Na račun ali kredit"]]:[["cat","Iz kategorije"],["acc","Na račun"]];
+const aIc=n=>LN.includes(n)?"📉":SAV.includes(n)?"📈":aic(n),fIc=(k,v)=>k==="cat"?(v?ico(v):"🏷️"):(v?aIc(v):"💳");
+const dsp=s=>s.replace(/\./g,",").replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−");
+function evx(e){
+  e=e.replace(/[+\-*\/.]+$/,"");const t=e.match(/\d+\.?\d*|[+\-*\/]/g)||[];if(!t.length)return 0;
+  const a=[+t[0]];for(let i=1;i+1<t.length;i+=2){const o=t[i],v=+t[i+1];if(o==="*")a[a.length-1]*=v;else if(o==="/")a[a.length-1]=v?a[a.length-1]/v:NaN;else a.push(o==="-"?-v:v)}
+  const r=a.reduce((s,x)=>s+x,0);return isFinite(r)?Math.round(r*100)/100:0;
+}
+const dlab=d=>(d===today()?"Danes · ":"")+WD[new Date(d+"T12:00:00").getDay()]+", "+sh(d);
+function drawF(){
+  $("#fl").innerHTML=FLD(ftype).map(([k,l])=>`<button type="button" data-fd="${k}" class="${pk===k?"sel":""}"><i class="ic">${esc(fIc(k,F[k]))}</i><span class="tx"><small>${l}</small><span class="nm">${F[k]?esc(F[k]):"Izberi…"}</span></span></button>`).join("");
+}
+function drawAmt(){
+  const e=F.expr,el=$("#ae");$("#al").textContent=AL[ftype];
+  el.textContent=e?dsp(e)+" €":"0 €";el.className=(e.length>11?"sm ":"")+(ftype==="odhodek"?"ex":ftype==="prenos"?"":"in");
+  $("#ar").textContent=/[+\-*\/]/.test(e)?"= "+fmt(evx(e)):"";
+}
+function drawDate(){$("#dl").textContent="📅 "+dlab(F.date);$("#date").value=F.date}
+function openDate(){const d=$("#date");d.value=F.date;try{d.showPicker()}catch(e){d.focus();d.click()}}
+function showPad(){pk="";$("#pad").hidden=false;$("#pk").hidden=true;drawF();drawAmt();drawDate()}
+function showPick(k){
+  pk=k;drawF();$("#pad").hidden=true;const P=$("#pk");P.hidden=false;fe("");
+  if(k==="cat"){
+    const t=ftype==="povračilo"?"odhodek":ftype,cnt={};pick(rows,t).forEach(x=>{if(x.cat)cnt[x.cat]=(cnt[x.cat]||0)+1});
+    const L=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));
+    P.innerHTML=`<div class="grid">${L.map(n=>`<div data-pick="${enc(n)}" style="padding:4px 0;${F.cat===n?"outline:2px solid var(--ac);border-radius:14px":""}"><i class="ic" style="background:${col(n)}">${esc(ico(n))}</i><div>${esc(n)}</div></div>`).join("")}</div>
+<div class="sp" style="gap:8px;margin-top:14px;align-items:center"><input id="nc" placeholder="Nova kategorija, npr. 🛒 Živila" maxlength="40" style="flex:1;min-width:0;width:auto"><button type="button" class="p" data-addc="1">Dodaj</button></div>`;
+  }else{
+    const L=k==="acc2"?[...ACC,...LN,...SAV]:ACC;
+    P.innerHTML=L.length?L.map(n=>`<div class="r" data-pick="${enc(n)}" style="cursor:pointer"><i class="ic" style="background:${col(n)}">${esc(aIc(n))}</i><div>${esc(n)}</div>${F[k]===n?"<b>✓</b>":""}</div>`).join(""):'<p class="mu">Najprej dodaj račune (👤 → Računi, prihranki in krediti).</p>';
+  }
+}
+function press(k){
+  let e=F.expr;const last=e.slice(-1),isO=c=>"+-*/".includes(c),num=e.split(/[+\-*\/]/).pop();
+  if(/^\d$/.test(k)){if(num==="0")e=e.slice(0,-1)+k;else if(num.includes(".")&&num.split(".")[1].length>=2){}else if(e.length<24)e+=k}
+  else if(k==="."){if(!e||isO(last))e+="0.";else if(!num.includes("."))e+="."}
+  else if(/^[+\-*\/]$/.test(k)){if(!e){}else if(isO(last))e=e.slice(0,-1)+k;else e+=k}
+  else if(k==="bs")e=e.slice(0,-1);
+  else if(k==="clr")e="";
+  else if(k==="date")return openDate();
+  else if(k==="ok")return saveTx();
+  F.expr=e;fe("");drawAmt();
+}
+async function saveTx(){
+  if(sbusy)return;const a=evx(F.expr),t=ftype,c=F.cat,ac=F.acc,a2=F.acc2;
+  if(!(a>0))return fe("Vnesi znesek.");
+  if(NEEDC(t)&&!c){showPick("cat");return fe("Izberi kategorijo.")}
+  if(!ac){showPick("acc");return fe("Izberi račun.")}
+  if(t==="prenos"&&!a2){showPick("acc2");return fe("Izberi račun, na katerega prenašaš.")}
+  if(t==="prenos"&&ac===a2)return fe("Računa morata biti različna.");
+  sbusy=true;
+  try{await add([F.date,t,t==="prenos"?"":c,a,$("#note").value.trim(),who,ac,"",t==="prenos"?a2:""]);LS.acc=ac;mClose();err()}
+  catch(x){if(x.message!=="auth")fe("Shranjevanje ni uspelo: "+x.message)}
+  sbusy=false;
+}
 function openAdd(o={}){
-  mOpen("#sheet");$("#date").value=today();$("#amt").value="";$("#note").value="";$("#acc2").value="";
-  $("#acc").value=LS.acc||ACC.find(a=>a.toLowerCase().endsWith(" "+(who||"?").toLowerCase()))||ACC[0]||"";setT(o.t||"odhodek");$("#cat").value=o.cat||"";
+  mOpen("#sheet");ftype=o.t||"odhodek";
+  F={cat:o.cat||"",acc:LS.acc||ACC.find(a=>a.toLowerCase().endsWith(" "+(who||"?").toLowerCase()))||ACC[0]||"",acc2:"",expr:"",date:today()};
+  $("#note").value="";fe("");setT(ftype);
+  if(NEEDC(ftype)&&!F.cat)showPick("cat");else showPad();
 }
 function rowH(x,dl){
   const tr=x.t==="prenos",c=(x.t==="prihodek"||x.rf)?"in":tr?"mu":"ex";
@@ -301,24 +388,32 @@ function vCat(){
   const all=cats("odhodek").sort((a,b)=>(e[b]||0)-(e[a]||0)||a.localeCompare(b));
   return `<div class="card"><svg viewBox="0 0 200 200" style="width:100%;max-width:250px;display:block;margin:auto"><circle cx="100" cy="100" r="70" fill="none" stroke="var(--bd)" stroke-width="20"/>${arcs}<circle data-cx="1" cx="100" cy="100" r="52" fill="transparent"/>${mid}</svg><p class="mu" style="text-align:center;margin:4px 0 0">Tapni barvo za podrobnosti, kategorijo spodaj za nov odhodek.</p></div><div class="grid">${all.map(n=>`<div data-cat="${enc(n)}"><div>${esc(n)}</div><i class="ic" style="background:${col(n)}">${esc(ico(n))}</i><b>${fmt(e[n]||0)}</b></div>`).join("")}</div>`;
 }
-function txList(L,dl){
+const dtot=(a,k)=>{
+  const ex=sum(pick(a,"odhodek")),inc=sum(pick(a,"prihodek"));
+  if(k==="odhodek")return `<b class="ex" style="font-size:18px">${fmt(ex)}</b>`;
+  if(k==="prihodek")return `<b class="in" style="font-size:18px">${fmt(inc)}</b>`;
+  if(!a.some(x=>x.t==="odhodek"||x.t==="prihodek"))return "";
+  const n=Math.round((inc-ex)*100)/100;
+  return `<b class="${n<0?"ex":n>0?"in":"mu"}" style="font-size:18px">${n>0?"+":""}${fmt(n)}</b>`;
+};
+function txList(L,dl,k){
   const g={};L.forEach(x=>(g[x.date]=g[x.date]||[]).push(x));
-  return Object.keys(g).map(d=>`<div class="day"><span><b>${d.slice(8)}</b> <small>${WD[new Date(d+"T12:00:00").getDay()]} ${+d.slice(5,7)}. ${d.slice(0,4)}</small></span><b class="ex" style="font-size:18px">${fmt(sum(pick(g[d],"odhodek")))}</b></div>`+g[d].map(x=>rowH(x,dl)).join("")).join("");
+  return Object.keys(g).map(d=>`<div class="day"><span><b>${d.slice(8)}</b> <small>${WD[new Date(d+"T12:00:00").getDay()]} ${+d.slice(5,7)}. ${d.slice(0,4)}</small></span>${dtot(g[d],k||"net")}</div>`+g[d].map(x=>rowH(x,dl)).join("")).join("");
 }
 function vTx(){
   const L=mr().filter(x=>["odhodek","prihodek","prenos"].includes(x.t)).sort((a,b)=>cmp(b,a));
   return L.length?txList(L,1):'<p class="mu">V tem obdobju ni vnosov.</p>';
 }
-function showCat(c){
-  const L=mr().filter(x=>x.t==="odhodek"&&x.cat===c).sort((a,b)=>cmp(b,a));
-  $("#vf").innerHTML=`${hdr(esc(c))}<small class="w">${esc(R.lab)}${pf?" · "+esc(pf):""} · vnosov: ${L.length} · skupaj <b class="ex">${fmt(sum(L))}</b></small><div class="w">${txList(L,0)}</div><button type="button" class="w p" data-x="1">Zapri</button>`;
+function showCat(c,T){
+  T=T||"odhodek";const L=mr().filter(x=>x.t===T&&x.cat===c).sort((a,b)=>cmp(b,a));
+  $("#vf").innerHTML=`${hdr(esc(c))}<small class="w">${esc(R.lab)}${pf?" · "+esc(pf):""} · vnosov: ${L.length} · skupaj <b class="${T==="prihodek"?"in":"ex"}">${fmt(sum(L))}</b></small><div class="w">${txList(L,0,T)}</div><button type="button" class="w p" data-x="1">Zapri</button>`;
   mOpen("#vm");$("#vf").onclick=ev=>{if(ev.target.closest("[data-x]"))mClose();else{const e=ev.target.closest("[data-e]");if(e)editTx(+e.dataset.e)}};$("#vf").onsubmit=ev=>ev.preventDefault();$("#vf").dataset.sw="1";$("#vf").style.touchAction="pan-y";
 }
-function chartBars(){
+function chartBars(T){
   const span=db(R.a,R.b)+1,mo=span>62,keys=[];
   if(mo){for(let d=new Date(+R.a.slice(0,4),+R.a.slice(5,7)-1,1);ym(d)<=R.b.slice(0,7);d.setMonth(d.getMonth()+1))keys.push(ym(d))}else for(let i=0;i<span;i++)keys.push(dAdd(R.a,i));
   const idx={};keys.forEach((k,i)=>idx[k]=i);const cl=keys.map(()=>({}));
-  pick(mr(),"odhodek").forEach(x=>{const i=idx[mo?x.date.slice(0,7):x.date];if(i!=null)cl[i][x.cat]=(cl[i][x.cat]||0)+x.amt});
+  pick(mr(),T).forEach(x=>{const i=idx[mo?x.date.slice(0,7):x.date];if(i!=null)cl[i][x.cat]=(cl[i][x.cat]||0)+x.amt});
   const mx=Math.max(1,...cl.map(o=>Object.values(o).reduce((a,b)=>a+Math.max(0,b),0))),W=300/keys.length,lb=k=>mo?k.slice(5)+"/"+k.slice(2,4):(+k.slice(8))+"."+(+k.slice(5,7))+".";let s="";
   cl.forEach((o,i)=>{let yb=108;Object.entries(o).forEach(([c,v])=>{const h=Math.max(0,v)/mx*95;yb-=h;s+=`<rect x="${i*W+.5}" y="${yb}" width="${Math.max(.8,W-1)}" height="${h}" fill="${col(c)}"/>`})});
   return `<svg viewBox="0 0 300 125" class="ch">${s}<text x="0" y="121">${lb(keys[0])}</text><text x="300" y="121" text-anchor="end">${lb(keys[keys.length-1])}</text><text x="300" y="9" text-anchor="end">${Math.round(mx)} €</text></svg>`;
@@ -340,13 +435,14 @@ function chartSav(){
 <div style="display:flex;flex-wrap:wrap;gap:4px 12px"><small><b>━</b> skupaj ${mk(sum(SAV.map(n=>({amt:lastV(n)}))))}</small>${SAV.map((n,i)=>`<small><b style="color:${PC[i%4]}">■</b> ${esc(n)} ${mk(lastV(n))}</small>`).join("")}</div>${rv?"":'<small>Zneski so skriti. Odkleni jih v zavihku Računi (👁).</small>'}`;
 }
 function vOv(){
-  const m=mr(),ex=sum(pick(m,"odhodek")),inc=sum(pick(m,"prihodek")),e=cs("odhodek"),tp=Math.max(1,sum(Object.values(e).filter(v=>v>0).map(v=>({amt:v})))),n=db(R.a,R.b)+1,td=today(),dn=Math.max(1,Math.min(n,td<R.a?0:db(R.a,td)+1));
-  const wk=dAdd(td,-6),ex1=pick(rows,"odhodek").filter(x=>!pf||x.by===pf),c12=chart12();
+  const T=ovT,I=T==="prihodek",cl=I?"in":"ex",m=mr(),ex=sum(pick(m,"odhodek")),inc=sum(pick(m,"prihodek")),e=cs(T),tp=Math.max(1,sum(Object.values(e).filter(v=>v>0).map(v=>({amt:v})))),n=db(R.a,R.b)+1,td=today(),dn=Math.max(1,Math.min(n,td<R.a?0:db(R.a,td)+1));
+  const wk=dAdd(td,-6),L1=pick(rows,T).filter(x=>!pf||x.by===pf),c12=chart12(),tot=I?inc:ex,tile=(k,lab,v,c)=>{const a=T===k;return `<div data-ot="${k}" style="cursor:pointer;${a?`background:var(--${c});border-color:var(--${c});color:#fff`:""}"><small style="${a?"color:#fff":""}">${lab}</small><div class="${a?"":c}" style="font-size:22px">${fmt(v)}</div></div>`};
   return `<div style="text-align:center"><small>Stanje</small><div style="font-size:26px" class="${inc-ex<0?"ex":"in"}">${fmt(inc-ex)}</div></div>
-<div class="two"><div style="background:var(--ex);color:#fff"><small style="color:#fff">Stroški</small><div style="font-size:22px">${fmt(ex)}</div></div><div><small>Dohodki</small><div class="in" style="font-size:22px">${fmt(inc)}</div></div></div>
-<div class="card">${chartBars()}</div>
-<div class="three"><div><small>Dan (povp.)</small><div class="ex">${fmt(ex/dn)}</div></div><div><small>Danes</small><div>${fmt(sum(ex1.filter(x=>x.date===td)))}</div></div><div><small>Zadnjih 7 dni</small><div>${fmt(sum(ex1.filter(x=>x.date>=wk&&x.date<=td)))}</div></div></div>
-${Object.entries(e).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="r" data-ov="${enc(c)}" style="cursor:pointer"><i class="ic" style="background:${col(c)}">${esc(ico(c))}</i><div><div class="sp"><span>${esc(c)}</span><b>${fmt(v)}</b></div><div class="bar" style="margin-top:6px"><i style="width:${Math.max(0,v)/tp*100}%;background:${col(c)}"></i></div><small>${Math.round(Math.max(0,v)/tp*100)} %</small></div></div>`).join("")}
+<div class="two">${tile("odhodek","Stroški",ex,"ex")}${tile("prihodek","Dohodki",inc,"in")}</div>
+<small class="mu" style="display:block;text-align:center;margin:-4px 0 8px">Tapni »Stroški« ali »Dohodki« za drug seznam in graf.</small>
+<div class="card">${chartBars(T)}</div>
+<div class="three"><div><small>Dan (povp.)</small><div class="${cl}">${fmt(tot/dn)}</div></div><div><small>Danes</small><div>${fmt(sum(L1.filter(x=>x.date===td)))}</div></div><div><small>Zadnjih 7 dni</small><div>${fmt(sum(L1.filter(x=>x.date>=wk&&x.date<=td)))}</div></div></div>
+${Object.keys(e).length?"":`<p class="mu">V tem obdobju ni ${I?"dohodkov":"stroškov"}.</p>`}${Object.entries(e).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="r" data-ov="${enc(c)}" style="cursor:pointer"><i class="ic" style="background:${col(c)}">${esc(ico(c))}</i><div><div class="sp"><span>${esc(c)}</span><b>${fmt(v)}</b></div><div class="bar" style="margin-top:6px"><i style="width:${Math.max(0,v)/tp*100}%;background:${col(c)}"></i></div><small>${Math.round(Math.max(0,v)/tp*100)} %</small></div></div>`).join("")}
 <h3><span>Zadnjih 12 mesecev</span></h3><div class="card">${c12.svg}<div class="sp"><small><b class="ex">■</b> stroški (povp. ${fmt(c12.avg)})</small><small><b class="in">■</b> dohodki (povp. ${fmt(c12.avgI)})</small></div></div>
 <label class="card sp" style="align-items:center"><span>Prikaži prihranke na grafu</span><input type="checkbox" data-sav ${LS.sav?"checked":""}></label>${LS.sav?`<div class="card"><b>Prihranki in investicije</b>${chartSav()}</div>`:""}`;
 }
@@ -364,8 +460,9 @@ function lists(){
   $("#dc").innerHTML=(ftype==="prenos"?[]:cats(ftype==="povračilo"?"odhodek":ftype)).map(a=>`<option value="${esc(a)}">`).join("");
 }
 function setT(t){
-  ftype=t;$$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  $("#cat").hidden=t==="prenos";$("#acc2").hidden=t!=="prenos";$("#acc").placeholder=t==="prenos"?"Iz računa":t==="povračilo"?"Račun, kamor je prišlo":"Račun";$("#cat").placeholder=t==="povračilo"?"Kategorija stroška":"Kategorija";$("#acc2").placeholder="Na račun ali kredit";lists();
+  const o=ftype,same=(o==="odhodek"||o==="povračilo")&&(t==="odhodek"||t==="povračilo");
+  if(o!==t&&!same)F.cat="";
+  ftype=t;$$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));lists();drawF();drawAmt();
 }
 function showSetup(){$("#setup").hidden=false;$("#view").hidden=true;$("#nav").hidden=true;$("#fab").hidden=true;$("#eye").hidden=true;$("#mnav").hidden=true;$("#pf").hidden=true;$("#ttl").hidden=false;$("#cid").value=cid;$("#sh").value=sid;$("#imp").hidden=!tok;$("#ipn").innerHTML=[...new Set([who,...people()].filter(Boolean))].map(n=>`<option>${esc(n)}</option>`).join("")+'<option value="__n">Druga oseba…</option>';$("#ipn2").hidden=$("#ipn").value!=="__n";$("#defs").hidden=!tok;$("#back").hidden=!tok;$("#logout").hidden=!tok;clearInterval(timer)}
 function showApp(){$("#setup").hidden=true;$("#view").hidden=false;$("#nav").hidden=false}
@@ -393,7 +490,7 @@ $("#mon").onclick=openPeriod;
 $("#prev").onclick=()=>{pr.off=(pr.off||0)-1;savePr();render()};
 $("#next").onclick=()=>{if((pr.off||0)<0){pr.off++;savePr();render()}};
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.v;LS.tab=tab;render();scrollTo(0,0)};
-$("#fab").onclick=()=>openAdd();
+$("#fab").onclick=()=>openAdd({t:tab==="ov"&&ovT==="prihodek"?"prihodek":undefined});
 $("#eye").onclick=()=>{if(rv){rv=false;render()}else unlock()};
 (()=>{let sx=0,sy=0;const vm=$("#vm"),vf=$("#vf"),hz=(dx,dy,m)=>Math.abs(dx)>m&&Math.abs(dx)>1.5*Math.abs(dy);
   vm.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
@@ -401,15 +498,20 @@ $("#eye").onclick=()=>{if(rv){rv=false;render()}else unlock()};
   vm.addEventListener("touchend",e=>{if(!vf.dataset.sw)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;vf.style.transition="";vf.style.transform="";if(hz(dx,dy,80))mClose()},{passive:true});
 })();
 $("#cancel").onclick=()=>mClose();$("#vm").onclick=e=>{if(e.target.id==="vm")mClose()};$("#sheet").onclick=e=>{if(e.target.id==="sheet")mClose()};
-$("#seg").onclick=e=>{const b=e.target.closest("button");if(b)setT(b.dataset.t)};
-$("#f").onsubmit=async e=>{
-  e.preventDefault();const a=parseFloat($("#amt").value),t=ftype,c=$("#cat").value.trim(),ac=$("#acc").value.trim(),a2=$("#acc2").value.trim();
-  if(!(a>0))return;if(!ac||(t==="prenos"?!a2:!c))return err("Izpolni kategorijo in račun.");
-  try{await add([$("#date").value,t,t==="prenos"?"":c,a,$("#note").value.trim(),who,ac,"",t==="prenos"?a2:""]);LS.acc=ac;mClose();err()}
-  catch(x){if(x.message!=="auth")err("Shranjevanje ni uspelo: "+x.message)}
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(b){setT(b.dataset.t);if(NEEDC(ftype)&&!F.cat)showPick("cat");else showPad()}};
+$("#f").onsubmit=e=>e.preventDefault();
+const addCat=()=>{const v=($("#nc").value||"").trim();if(v){F.cat=v;showPad()}};
+$("#f").onclick=e=>{
+  const t=e.target,kp=t.closest("[data-kp]"),fd=t.closest("[data-fd]"),pi=t.closest("[data-pick]");
+  if(kp)press(kp.dataset.kp);
+  else if(fd)showPick(fd.dataset.fd);
+  else if(pi&&pk){F[pk]=dec(pi.dataset.pick);showPad()}
+  else if(t.closest("[data-addc]"))addCat();
 };
+$("#f").onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="nc"){e.preventDefault();addCat()}};
+$("#date").onchange=()=>{F.date=$("#date").value||F.date;drawDate()};
 $("#view").onclick=async e=>{
-  const t=e.target,d=t.closest("[data-n]"),sv=t.closest("[data-sv]"),ln=t.closest("[data-ln]"),sg=t.closest("[data-seg]"),ct=t.closest("[data-cat]"),ov=t.closest("[data-ov]");
+  const t=e.target,d=t.closest("[data-n]"),sv=t.closest("[data-sv]"),ln=t.closest("[data-ln]"),sg=t.closest("[data-seg]"),ct=t.closest("[data-cat]"),ov=t.closest("[data-ov]"),ot=t.closest("[data-ot]");
   try{
     if(d){if(confirm("Izbrišem ta vnos?")){await api("/values/Vnosi!A"+d.dataset.n+":I"+d.dataset.n+":clear",{method:"POST",body:"{}"});await load()}}
     else if(sv){if(await unlock())editSav(+sv.dataset.sv)}
@@ -417,7 +519,8 @@ $("#view").onclick=async e=>{
     else if(sg){const n=dec(sg.dataset.seg);selCat=selCat===n?"":n;render()}
     else if(ct)openAdd({cat:dec(ct.dataset.cat)});
     else if(t.closest("[data-e]"))editTx(+t.closest("[data-e]").dataset.e);
-    else if(ov)showCat(dec(ov.dataset.ov));
+    else if(ov)showCat(dec(ov.dataset.ov),ovT);
+    else if(ot){ovT=ot.dataset.ot;LS.ovt=ovT;render()}
     else if(t.closest("[data-cx]")){selCat="";render()}
   }catch(x){if(x.message!=="auth")err("Napaka: "+x.message)}
 };
